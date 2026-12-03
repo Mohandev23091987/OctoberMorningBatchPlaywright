@@ -35,39 +35,56 @@ source DragTo => target
 */
 
 
-import { test, expect } from '@playwright/test'
+import { test, expect, Locator } from '@playwright/test'
 
 test('getByText', async ({ page }) => {
-        
-  await page.goto('https://www.saucedemo.com/')
 
- await page.getByPlaceholder('Username',{exact:true}).fill('standard_user');
-  await page.getByPlaceholder('Username',{exact:true}).focus();
- await page.getByPlaceholder('Username',{exact:true}).press('Tab');
- await page.getByPlaceholder('Password',{exact:true}).fill('secret_sauce');
- await page.locator('#login-button').blur()
- await page.locator('#login-button').click();
+    await page.goto('https://www.saucedemo.com/')
+
+    await page.getByPlaceholder('Username', { exact: true }).fill('standard_user');
+    await page.getByPlaceholder('Username', { exact: true }).focus();
+    await page.getByPlaceholder('Username', { exact: true }).press('Tab');
+    await page.getByPlaceholder('Password', { exact: true }).fill('secret_sauce');
+    await page.locator('#login-button').blur()
+    await page.locator('#login-button').click();
 
 
-    })
+})
 
 
 test('Dropdown tet', async ({ page }) => {
-        
-  await page.goto('https://testautomationpractice.blogspot.com/')
 
-  await page.locator('#country').selectOption({label:'Japan'})
+    await page.goto('https://testautomationpractice.blogspot.com/')
 
-  //await page.getByText('Point Me').hover();
+    await page.locator('#country').selectOption({ label: 'Japan' })
 
-//   await page.locator('#draggable').focus();
+    //await page.getByText('Point Me').hover();
 
-//   await page.locator('#draggable').dragTo(page.locator('droppable'));
+    //   await page.locator('#draggable').focus();
 
-await page.getByText('Download Files',{exact:true}).scrollIntoViewIfNeeded();
-await page.getByText('Download Files',{exact:true}).click()
+    //   await page.locator('#draggable').dragTo(page.locator('droppable'));
+
+    await page.getByText('Download Files', { exact: true }).scrollIntoViewIfNeeded();
+    await page.getByText('Download Files', { exact: true }).click()
+    await page.locator('#singleFileInput').setInputFiles(
+        "C:\\Users\\Mohan Dev\\Downloads\\Day30_Xpath Axes In Selenium.docx"
+    );
+
+})
 
 
-    })
+test('Drag and Drop', async ({ page }) => {
+    await page.goto('https://testautomationpractice.blogspot.com/')
+    let source: Locator = page.getByText('Drag me to my target');
+    let target: Locator = page.getByText('Drop here');
+    await source.dragTo(target);
+})
+
+test('Drag and Drop2', async ({ page }) => {
+    await page.goto('https://testautomationpractice.blogspot.com/')
+    let source: Locator = page.locator('#draggable');
+    let target: Locator = page.locator('#droppable');
+    await source.dragTo(target);
+})
 
 
