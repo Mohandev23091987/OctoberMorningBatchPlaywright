@@ -35,7 +35,11 @@ source DragTo => target
 */
 
 
+<<<<<<< HEAD
 import { test, expect, Locator,Response } from '@playwright/test'
+=======
+import { test, expect, Locator } from '@playwright/test'
+>>>>>>> 0068cea5261c8b4f84be2ce45af2c442572249af
 
 test('getByText', async ({ page }) => {
 
