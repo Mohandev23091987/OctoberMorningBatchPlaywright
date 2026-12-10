@@ -14,7 +14,7 @@ Customdropdown =>   <div>    ul li span mat-select etc
 */
 
 
-import { test, expect, Locator,Response } from '@playwright/test'
+import { test, expect, Locator,Response, Page } from '@playwright/test'
 test('Standard Dropdowns - selecting options', async ({ page }) => {
     await page.goto('https://testautomationpractice.blogspot.com/')
      await page.locator('#country').selectOption('japan')
@@ -62,7 +62,6 @@ test('Standard Dropdowns - validations', async ({ page }) => {
 test('Standard Dropdowns - validations2', async ({ page }) => {
    await page.goto('https://testautomationpractice.blogspot.com/')
    let DropDown = await page.locator('#country');
-
    let actualoptions = await DropDown.getByRole('option').allTextContents();
 
    console.log(actualoptions);
@@ -84,18 +83,24 @@ test('Standard Dropdowns - validations2', async ({ page }) => {
   'India'
 ];
 
-expect(count).toBe(10)
-expect(actualoptions.map(a=>a.trim())).toEqual(expectedOptions)
-
-   
-
-
+expect(count).toBe(10);
+expect(actualoptions.map(a=>a.trim())).toEqual(expectedOptions);
 })
 
 
 //identify a dropdown => click on it => it will display the option
 
-//to identify an option and click on it 
+//to identify an option and click on it
+
+
+
+async function selectDropdown(page:Page,option:string){
+    await page.locator('#country').selectOption(option)
+}
+
+async function selectDropdown2(locator:Locator,option:string|{label:string}|{index:number}):Promise<void>{
+await locator.selectOption(option)
+}
 
 
 
