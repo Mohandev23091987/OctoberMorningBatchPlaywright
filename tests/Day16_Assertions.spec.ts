@@ -51,7 +51,7 @@ expect(200).toBe(200)
 test('Enabled and Visible', async ({ page }) => {
     await page.goto('https://www.saucedemo.com/')
 
-    await expect(page.locator('#user-name')).toBeVisible();
+    await expect(page.locator('#user-name')).toBeVisible({timeout:10000});
     await expect(page.locator('#password')).toBeVisible();
     await expect(page.locator('#login-button')).toBeVisible();
     await expect(page.locator('#login-button')).toBeEnabled()
