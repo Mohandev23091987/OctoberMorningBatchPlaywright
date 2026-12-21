@@ -142,3 +142,94 @@ test('Handling static table', async ({ page }) => {
 
 }
 )
+
+//dynamic webtables
+
+test('Handling dynamic webtables', async ({ page }) => {
+
+    await page.goto('https://testautomationpractice.blogspot.com/')
+    // await page.waitForLoadState('load')
+
+
+let table = page.locator('#taskTable')
+let headers = await table.locator('thead th').allTextContents();
+
+    let cpuIndex = headers.indexOf('CPU (%)');  // ['a','b','c']
+
+    console.log(cpuIndex)
+
+    expect(cpuIndex).toBeGreaterThanOrEqual(0);
+
+
+    // 10 => 1
+    let chromeRow = table.locator('tbody tr').filter({
+     has:page.getByRole('cell',{
+        name:'Chrome',exact:true
+     })
+    })
+
+
+
+    let cpuValue = await chromeRow.locator('td').nth(cpuIndex).innerText();
+ 
+    console.log(cpuValue)
+
+    let price = '100';
+       console.log(parseInt(price))
+       console.log(Number(price))
+
+    let salary = '$50,000';
+        Number(salary.replace('$',"").replace(',',''))
+}
+)
+
+
+test('Handling pagination tables', async ({ page }) => {
+
+    await page.goto('https://testautomationpractice.blogspot.com/')
+    // await page.waitForLoadState('load')
+   
+    let table = page.locator('#productTable')
+
+    let pages = page.locator('#pagination a')
+
+    let rows = table.locator('tbody tr');
+
+    let pagesCount = await pages.count();
+
+    // nth 
+    //all() => webelements
+for(let i=0;i<pagesCount;i++){
+
+    await pages.nth(i).click();
+
+    for(let row of await rows.all()){
+      
+        let cells = row.locator('td');
+               let id =  await cells.nth(0).innerText();
+               let name = await cells.nth(1).innerText();
+             let price = await cells.nth(2).innerText();
+             console.log(id,name,price)
+    }
+
+
+}
+
+
+
+
+}
+)
+
+
+//promises static methods 
+
+//arrow functions
+
+
+
+
+
+
+
+
